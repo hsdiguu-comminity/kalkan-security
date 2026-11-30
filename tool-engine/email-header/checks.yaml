@@ -1,0 +1,44 @@
+# E-posta Başlığı (Email Header) Güvenlik Kontrolleri
+
+checks:
+  - id: spf_check
+    name: "SPF Doğrulama Kontrolü"
+    description: "Gönderici sunucunun, alan adı adına e-posta gönderme yetkisi olup olmadığını kontrol eder."
+    header_field: "Authentication-Results"
+    fail_conditions:
+      - "spf=fail"
+      - "spf=softfail"
+      - "spf=none"
+    risk_score: 25
+    severity: "Orta"
+
+  - id: dkim_check
+    name: "DKIM İmza Kontrolü"
+    description: "E-postanın dijital imzasını doğrulayarak içeriğin yolda değiştirilmediğinden emin olur."
+    header_field: "Authentication-Results"
+    fail_conditions:
+      - "dkim=fail"
+      - "dkim=none"
+    risk_score: 25
+    severity: "Orta"
+
+  - id: dmarc_check
+    name: "DMARC Politika Kontrolü"
+    description: "SPF ve DKIM kontrollerinin alan adı sahibinin belirlediği politikaya uygunluğunu denetler."
+    header_field: "Authentication-Results"
+    fail_conditions:
+      - "dmarc=fail"
+      - "dmarc=none"
+    risk_score: 30
+    severity: "Yüksek"
+
+  - id: sender_mismatch
+    name: "Gönderici Adresi Tutarsızlığı (Spoofing)"
+    description: "Görünen gönderici (From) ile gerçek dönüş adresi (Return-Path / Reply-To) arasındaki uyuşmazlığı tespit eder."
+    header_fields:
+      - "From"
+      - "Return-Path"
+      - "Reply-To"
+    condition: "domain(From) != domain(Return-Path) OR domain(From) != domain(Reply-To)"
+    risk_score: 40
+    severity: "Yüksek"
