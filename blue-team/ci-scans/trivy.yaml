@@ -1,0 +1,11 @@
+format: table
+exit-code: 1
+ignore-unfixed: true
+severity:
+  - HIGH
+  - CRITICAL
+scan:
+  scanners:
+    - vuln
+    - config
+    - secret

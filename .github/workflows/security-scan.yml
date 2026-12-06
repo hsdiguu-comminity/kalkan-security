@@ -1,0 +1,40 @@
+name: CI Security Scans (DevSecOps)
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  devsecops:
+    name: Security Scans
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 1. Gitleaks - Kod ve commit geçmişinde gizli anahtar/token taraması
+      - name: Run Gitleaks Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: blue-team/ci-scans/gitleaks.toml
+
+      # 2. Semgrep - Statik Uygulama Güvenlik Testi (SAST)
+      - name: Run Semgrep SAST
+        run: |
+          python3 -m pip install semgrep
+          semgrep scan --config blue-team/ci-scans/semgrep.yml --error
+
+      # 3. Trivy - Bağımlılık ve Konfigürasyon Güvenlik Taraması (SCA)
+      - name: Run Trivy Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          ignore-unfixed: true
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH'

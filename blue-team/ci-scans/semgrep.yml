@@ -1,0 +1,17 @@
+rules:
+  - id: hardcoded-secret-or-token
+    patterns:
+      - pattern-either:
+          - pattern: $KEY = "..."
+          - pattern: token = "..."
+          - pattern: secret = "..."
+    message: "Olası gizli anahtar/parola tespit edildi. Anahtarları .env üzerinden okuyun."
+    languages: [python, typescript, javascript]
+    severity: ERROR
+
+  - id: insecure-sql-string-interpolation
+    patterns:
+      - pattern: $DB.execute(f"... {$VAR} ...")
+    message: "SQL sorgularında f-string / dize birleştirme kullanılamaz; parametreli sorgu kullanın."
+    languages: [python]
+    severity: ERROR
