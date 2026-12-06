@@ -1,0 +1,15 @@
+title = "Kalkan Gitleaks Configuration"
+
+[[rules]]
+id = "generic-api-key"
+description = "Genel API Anahtarı Tespiti"
+regex = '''(?i)(api[_-]?key|secret|token)[\s=:'"]+([a-z0-9_\-]{16,})'''
+secretGroup = 2
+severity = "high"
+
+[[rules]]
+id = "jwt-secret-key"
+description = "Açıkta Kalan JWT Secret"
+regex = '''(?i)(jwt[_-]?secret)[\s=:'"]+([^\s'"]{8,})'''
+secretGroup = 2
+severity = "critical"
