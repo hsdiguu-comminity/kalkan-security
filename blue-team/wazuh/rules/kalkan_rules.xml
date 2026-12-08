@@ -1,0 +1,101 @@
+
+
+<group name="kalkan,siem,security,">
+
+  <rule id="100500" level="0">
+    <decoded_as>kalkan_json</decoded_as>
+    <description>Kalkan servis JSON olayı</description>
+  </rule>
+
+  <rule id="100501" level="0">
+    <decoded_as>kalkan_auth_text</decoded_as>
+    <description>Kalkan servis metin olayı</description>
+  </rule>
+
+  <!-- Şüpheli giriş -->
+  <rule id="100510" level="5">
+    <if_sid>100500</if_sid>
+    <field name="event">^login$</field>
+    <field name="status">^(failed|failure|invalid_token|mfa_failed)$</field>
+    <description>Kalkan: Başarısız giriş denemesi tespit edildi.</description>
+    <group>authentication_failed,kalkan_auth,</group>
+  </rule>
+
+  <rule id="100511" level="5">
+    <if_sid>100501</if_sid>
+    <field name="kalkan_event">^login$</field>
+    <field name="auth_status">^(failed|failure|invalid_token|mfa_failed)$</field>
+    <description>Kalkan: Başarısız giriş denemesi tespit edildi.</description>
+    <group>authentication_failed,kalkan_auth,</group>
+  </rule>
+
+  <rule id="100512" level="8">
+    <if_sid>100510,100511</if_sid>
+    <field name="reason">geo_anomaly|impossible_travel|new_device_untrusted|tor_exit</field>
+    <description>Kalkan: Anormal konum veya şüpheli kaynaktan giriş denemesi.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>suspicious_login,kalkan_auth,</group>
+  </rule>
+
+  <!-- Brute force -->
+  <rule id="100520" level="10" frequency="6" timeframe="120">
+    <if_matched_sid>100510,100511</if_matched_sid>
+    <same_source_ip />
+    <description>Kalkan: Aynı kaynak IP üzerinden 2 dakikada 6+ başarısız giriş (Brute Force).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>brute_force,attacks,kalkan_auth,</group>
+  </rule>
+
+  <rule id="100521" level="12" frequency="10" timeframe="300">
+    <if_matched_sid>100510,100511</if_matched_sid>
+    <same_field>dstuser</same_field>
+    <description>Kalkan: Aynı kullanıcı hesabına 5 dakikada 10+ başarısız giriş.</description>
+    <mitre>
+      <id>T1110.004</id>
+    </mitre>
+    <group>brute_force,credential_stuffing,kalkan_auth,</group>
+  </rule>
+
+  <!-- Anormal API kullanımı -->
+  <rule id="100530" level="6">
+    <if_sid>100500</if_sid>
+    <field name="event">^api_request$</field>
+    <field name="http_status">^4(01|03|29)$</field>
+    <description>Kalkan: Yetkisiz veya hız sınırı aşılmış API isteği.</description>
+    <group>api_abuse,kalkan_api,</group>
+  </rule>
+
+  <rule id="100531" level="6">
+    <if_sid>100501</if_sid>
+    <field name="kalkan_event">^api_request$</field>
+    <field name="http_status">^4(01|03|29)$</field>
+    <description>Kalkan: Yetkisiz veya hız sınırı aşılmış API isteği.</description>
+    <group>api_abuse,kalkan_api,</group>
+  </rule>
+
+  <rule id="100532" level="10" frequency="40" timeframe="60">
+    <if_sid>100500,100501</if_sid>
+    <field name="event|kalkan_event">^api_request$</field>
+    <same_source_ip />
+    <description>Kalkan: Tek IP üzerinden 60 saniyede 40+ API isteği.</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>api_anomaly,rate_limit_exceeded,kalkan_api,</group>
+  </rule>
+
+  <rule id="100533" level="11">
+    <if_sid>100500,100501</if_sid>
+    <field name="url">\.\./|%2e%2e|union\+select|drop\+table|<script|cmd=|exec=</field>
+    <description>Kalkan: API isteğinde şüpheli payload örüntüsü tespit edildi.</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>api_injection,web_attack,kalkan_api,</group>
+  </rule>
+
+</group>

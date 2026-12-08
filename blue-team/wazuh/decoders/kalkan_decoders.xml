@@ -1,0 +1,14 @@
+<decoder name="kalkan_base">
+  <prematch>^\s*\{.*"service"\s*:\s*"kalkan</prematch>
+</decoder>
+
+<decoder name="kalkan_json">
+  <parent>kalkan_base</parent>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>
+
+<decoder name="kalkan_auth_text">
+  <prematch>^kalkan-(auth|api|gateway)\[\d+\]:</prematch>
+  <regex offset="after_prematch">^\s*event=(\S+)\s+status=(\S+)\s+srcip=(\S+)(?:\s+dstuser=(\S+))?(?:\s+url=(\S+))?(?:\s+http_method=(\S+))?(?:\s+http_status=(\d+))?(?:\s+reason=(\S+))?</regex>
+  <order>kalkan_event, auth_status, srcip, dstuser, url, http_method, http_status, reason</order>
+</decoder>
