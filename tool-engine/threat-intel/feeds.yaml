@@ -1,0 +1,40 @@
+---
+# Kalkan - Tehdit istihbaratı kaynakları
+# Gerçek API anahtarları bu dosyada tutulmaz.
+# Zararlı bağlantılar ziyaret edilmez.
+# Erişim bilgileri yönetici onayıyla tamamlanacaktır.
+
+version: 1
+
+feeds:
+  - name: "USOM"
+    documentation_url: "https://www.siberguvenlik.gov.tr/"
+    feed_url: null
+    format: null
+    update_interval_minutes: null
+    api_key_env: null
+    enabled: false
+
+  - name: "URLhaus"
+    documentation_url: "https://urlhaus.abuse.ch/api/"
+    feed_url: null
+    format: "csv"
+    update_interval_minutes: 60
+    api_key_env: "URLHAUS_AUTH_KEY"
+    enabled: false
+
+  - name: "PhishTank"
+    documentation_url: "https://phishtank.org/developer_info.php"
+    feed_url: null
+    format: "json"
+    update_interval_minutes: 60
+    api_key_env: "PHISHTANK_API_KEY"
+    enabled: false
+
+  - name: "OpenPhish"
+    documentation_url: "https://openphish.com/phishing_feeds.html"
+    feed_url: null
+    format: "txt"
+    update_interval_minutes: 720
+    api_key_env: null
+    enabled: false
