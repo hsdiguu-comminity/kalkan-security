@@ -14,7 +14,7 @@ Son güncelleme: 2027-01-01
 - Kampanya ID: TR-001
 - Kategori: SMS oltalama (Smishing)
 - Başlangıç tarihi: Kesin olarak bilinmiyor.
-- Belgelenen olay tarihi: 2025-10-04
+- Belgelenen olay tarihi: 2025-10-02
 - Son belgelenen gelişme: 2026-06-19
 - Taklit edilen kurum: PTT / HGS
 - Durum: Güncel faaliyet durumu doğrulanmadı.
@@ -38,8 +38,6 @@ SMS tabanlı dolandırıcılık kampanyasıdır.
 
 ### Kaynaklar
 
-- [PTT resmî uyarısı](https://www.ptt.gov.tr/haberler/ptt-as-dolandiricilik-faaliyetlerine-karsi-vatandaslari-uyariyor-d20119c1273f42ac856e02f814b8d959)
-- [Anadolu Ajansı - 04.10.2025](https://www.anadoluajansi.gov.tr/tr/gundem/ptt-ve-hgs-adini-kullanarak-dolandiricilik-yapan-12-supheli-yakalandi/3707235)
 - [TRT Haber - 19.06.2026](https://www.trthaber.com/haber/turkiye/istanbul-merkezli-9-ilde-ptt-ve-hgs-dolandiriciligi-operasyonu-17-gozalti-948734.html)
 
 
@@ -47,7 +45,7 @@ SMS tabanlı dolandırıcılık kampanyasıdır.
 
 - Kampanya ID: TR-002
 - Kategori: SMS ve e-posta oltalama
-- Başlangıç tarihi: Kesin olarak bilinmiyor.
+- - Belgelenen uyarı tarihi: 2024-02-02
 - Taklit edilen kurum: PTT Kargo
 - Durum: Güncel faaliyet durumu doğrulanmadı.
 
@@ -71,7 +69,7 @@ kullanan dolandırıcılık kampanyasıdır.
 
 ### Kaynaklar
 
-- [PTT kamuoyu bilgilendirmesi](https://www.ptt.gov.tr/duyurular/kamuoyu-bilgilendirmesi-9b1f1d922fec4438ae041431bbfd9cdd)
+
 - [TRT Haber - PTT dolandırıcılık uyarısı](https://www.trthaber.com/haber/turkiye/pttden-dolandiricilara-karsi-uyari-833965.html)
 
 
@@ -80,7 +78,7 @@ kullanan dolandırıcılık kampanyasıdır.
 - Kampanya ID: TR-003
 - Kategori: SMS ve e-posta oltalama
 - Başlangıç tarihi: Kesin olarak bilinmiyor.
-- Belgelenen haber tarihi: 2023-07-27
+- Belgelenen uyarı tarihi: 2024-01-02
 - Ek belgelenen gelişme: 2026-08-09
 - Taklit edilen kurum ve sistemler: e-Devlet Kapısı, UYAP ve UETS
 - Durum: Güncel faaliyet durumu doğrulanmadı.
@@ -110,8 +108,8 @@ girişimleridir.
 - [İletişim Başkanlığı - 02.01.2024](https://www.iletisim.gov.tr/turkce/haberler/detay/e-devlet-sifresiyle-giris-dolandiriciligi-hakkinda-aciklama)
 
 - [İletişim Başkanlığı - Dezenformasyon Bülteni 107](https://www.iletisim.gov.tr/images/uploads/dosyalar/Dezenformasyon_Bulteni_Sayi_107.pdf#page=22)
-- [Anadolu Ajansı - 27.07.2023](https://www.aa.com.tr/tr/teyithatti/blog/dijital-dunyada-yeni-dolandiricilik-yontemleriyle-mucadele-/1816323)
-- [Cumhuriyet - 09.08.2026](https://www.cumhuriyet.com.tr/turkiye/adli-bilisim-uzmanlarindan-sahte-e-tebligat-uyarisi-tuzaga-dusmeyin-2527644)
+
+
 
 
 ## 4. Emekli İkramiyesi Dolandırıcılığı
@@ -147,3 +145,17 @@ girişimleridir.
 
 - [TRT Haber - SGK uyarısı - 19.03.2026](https://www.trthaber.com/haber/ekonomi/sgkdan-sahte-bayram-ikramiyesi-mesaji-uyarisi-938378.html)
 - [DHA - SGK uyarısı - 19.03.2026](https://www.dha.com.tr/gundem/sgkdan-bayram-ikramiyesi-icerikli-sahte-mesajlar-icin-uyari-2839611)
+
+
+## Kaynak Doğrulama Notları
+
+- Kontrol tarihi: 2027-01-01
+- Dört dolandırıcılık kategorisi güvenilir kaynaklarla desteklenmektedir.
+- Haber tarihleri kampanyaların kesin başlangıç tarihleri değildir.
+- Kampanyaların güncel faaliyet durumları doğrulanmamıştır.
+- Doğrulanmamış ek kaynaklar nihai incelemede değerlendirilmelidir.
+- Zararlı bağlantılar ziyaret edilmemiştir.
+
+### Ek Resmi Kaynak
+
+- [Ticaret Bakanlığı - 20.05.2026](https://dabm.ticaret.gov.tr/haberler/ticaret-bakanligi-olarak-bayram-oncesinde-artan-dijital-ve-finansal-dolandiricilik-girisimlerine-karsi-vatandaslarimizi-dikkatli-olmaya-ve-guvenli-islem-yontemlerini-tercih-etmeye-davet-ediyoruz)
