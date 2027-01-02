@@ -1,3 +1,4 @@
+import httpx
 import pytest
 
 from scripts.update_threat_feeds import (
@@ -53,3 +54,26 @@ def test_deduplicate_records():
 def test_missing_file(tmp_path):
     with pytest.raises(FileNotFoundError):
         read_csv(tmp_path / "missing.csv")
+
+def test_mock_feed_processing():
+    def handler(request):
+        return httpx.Response(
+            200,
+            json=[
+                "https://example.invalid/test1",
+                "https://example.invalid/test1",
+                "https://example.invalid/test2",
+            ],
+        )
+
+    transport = httpx.MockTransport(handler)
+
+    with httpx.Client(transport=transport) as client:
+        response = client.get("https://example.invalid")
+        response.raise_for_status()
+
+    records = normalize_records(response.json(), "MockFeed")
+    unique_records = deduplicate_records(records)
+
+    assert len(records) == 3
+    assert len(unique_records) == 2
